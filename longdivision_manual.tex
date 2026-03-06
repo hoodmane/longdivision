@@ -237,4 +237,14 @@ Controls whether to show work when the quotient is zero.
 \end{tcblisting}
 \end{key}
 
+\begin{key}{show minus = \meta{bool} (initially false)}
+Controls whether to show a minus sign in front of the work.
+\begin{tcblisting}{}
+\longdivision{58}{2} \quad
+\longdivision[show minus=true, style = tikz]{58}{2} \quad
+\longdivision[show minus=true, style = standard]{58}{2} \quad
+\longdivision[show minus=true, style = german]{58}{2}
+\end{tcblisting}
+\end{key}
+
 \end{document}
