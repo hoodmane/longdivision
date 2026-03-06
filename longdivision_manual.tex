@@ -143,9 +143,10 @@ same as |standard|. You probably should load \tikzname\ because the
 you'll probably want to set the style once and for all in your preamble with
 |\longdivisionkeys{style=|\meta{style}|}|.
 \begin{tcblisting}{}
-\intlongdivision[style = tikz    ]{100.0}{13} \quad
-\intlongdivision[style = standard]{100.0}{13} \quad
-\intlongdivision[style = german  ]{100.0}{13}
+\intlongdivision[style = tikz     ]{100.0}{13} \quad
+\intlongdivision[style = standard ]{100.0}{13} \quad
+\intlongdivision[style = german   ]{100.0}{13} \quad
+\intlongdivision[style = brazilian]{100.0}{13}
 \end{tcblisting}
 You can define your own style with |\longdivisiondefinestyle|\marg{style name}\marg{code}.
 In the |\marg{code}| you can use the commands |\longdivdivisor| which contains the divisor, |\longdivdividend| which contains the dividend,
@@ -233,6 +234,16 @@ Controls whether to show work when the quotient is zero.
 \longdivision[show work for zero quotient=true]{1}{11}
 \longdivision[show work for zero quotient=true]{10}{11}
 \longdivision[show work for zero quotient=true]{100}{11}
+\end{tcblisting}
+\end{key}
+
+\begin{key}{show minus = \meta{bool} (initially false)}
+Controls whether to show a minus sign in front of the work.
+\begin{tcblisting}{}
+\longdivision{58}{2} \quad
+\longdivision[show minus=true, style = tikz]{58}{2} \quad
+\longdivision[show minus=true, style = standard]{58}{2} \quad
+\longdivision[show minus=true, style = german]{58}{2}
 \end{tcblisting}
 \end{key}
 

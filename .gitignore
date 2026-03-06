@@ -13,3 +13,7 @@
 *.synctex
 *(busy)
 longdivision
+*.fdb_latexmk
+*.fls
+*.hd
+*.synctex.gz

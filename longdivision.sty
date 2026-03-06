@@ -17,6 +17,7 @@
 \bool_new:N \l__longdiv_added_point_bool
 \bool_new:N \l__longdiv_seen_point_bool
 \bool_new:N \l__longdiv_seen_digit_bool
+\bool_new:N \l__longdiv_show_minus_bool
 \int_new:N  \l__longdiv_quotient_int
 \int_new:N  \l__longdiv_position_int
 \int_new:N  \l__longdiv_point_digit_dividend_int
@@ -83,6 +84,7 @@
     digit ~ group ~ length .int_set:N = \l__longdiv_digit_group_length,
     separators ~ in ~ work .bool_set:N = \l__longdiv_separators_in_work_bool,
     show ~ work ~ for ~ zero ~ quotient .bool_set:N = \l__show_work_for_zero_quotient,
+    show ~ minus .bool_set:N = \l__longdiv_show_minus_bool,
 }
 
 \cs_set:cpn { longdiv_digit_separator ~ _ }{
@@ -829,7 +831,10 @@
     % Best practice would be to feed in a local variable to insert_separators, but insert_separators
     % already uses \l_tmpa_tl and \l_tmb_tl for its own purposes. It would anyways be more error prone to do it that way.
     \tl_gset_eq:NN \g__longdiv_work_line_tl \g__longdiv_work_line_tl % Globalize definition from insert_separators
-    \longdiv_llap_preserve_math_mode:n { \longdiv_typeset_number:n { \g__longdiv_work_line_tl } }
+    \longdiv_llap_preserve_math_mode:n { 
+        \bool_if:NT \l__longdiv_show_minus_bool { - } 
+        \longdiv_typeset_number:n { \g__longdiv_work_line_tl } 
+    }
     \\\longdiv_rule:N { \g__longdiv_work_line_tl }
     \peek_meaning:NT \bgroup {
         \longdiv_typeset_work_rest:nnn
@@ -848,7 +853,10 @@
     \tl_gset:Nf \g__longdiv_work_line_tl { #3 }
     \longdiv_work_insert_separators:Nn { \g__longdiv_work_line_tl } { #1 }
     \tl_gset_eq:NN \g__longdiv_work_line_tl \g__longdiv_work_line_tl
-    \longdiv_llap_preserve_math_mode:n { \longdiv_typeset_number:n { \g__longdiv_work_line_tl } }
+    \longdiv_llap_preserve_math_mode:n {
+        \bool_if:NT \l__longdiv_show_minus_bool { - }
+        \longdiv_typeset_number:n { \g__longdiv_work_line_tl }
+    }
     \\\longdiv_rule:N { \g__longdiv_work_line_tl }
     \peek_meaning:NT \bgroup {
         \longdiv_typeset_work_rest:nnn
